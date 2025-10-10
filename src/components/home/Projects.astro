@@ -10,14 +10,15 @@ const numProjects = projects.length;
 
 // Only get the 3 projects at most, preferably those that are ongoing (no end date)
 const sortedProjects = projects
-  .filter((project) => project.featured)
-  .filter((project) => !project.data.end)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+    .filter((project) => project.data.featured)
+    .filter((project) => !project.data.end)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .slice(0, 3);
 
 if (sortedProjects.length < 3) {
-  const remainingProjects = projects
-    .filter((project) => project.data.end)
+    const remainingProjects = projects
+        .filter((project) => project.data.featured)
+        .filter((project) => project.data.end)
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .slice(0, 3 - sortedProjects.length);
 
